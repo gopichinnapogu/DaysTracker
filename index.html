@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Third Year Journey Tracker | RVR & JC</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-decor animate-blob1"></div>
+    <div class="background-decor animate-blob2"></div>
+
+    <div class="container">
+        <header class="glass-panel main-header">
+            <div class="header-left">
+                <span class="badge"><i class="fa-solid fa-graduation-cap"></i> Academic Year 2026-27</span>
+                <h1>Third Year Journey Tracker</h1>
+                <h3>RVR & JC College of Engineering</h3>
+                <p id="current-date-display" class="date-text"><i class="fa-regular fa-calendar"></i> Loading today's date...</p>
+            </div>
+            
+            <div class="header-right">
+                <div class="progress-circle-container">
+                    <svg class="progress-ring" width="120" height="120">
+                        <circle class="progress-ring__background" stroke="rgba(255,255,255,0.05)" stroke-width="8" fill="transparent" r="52" cx="60" cy="60"/>
+                        <circle id="overall-progress-circle" class="progress-ring__circle" stroke="url(#gradient)" stroke-width="8" fill="transparent" r="52" cx="60" cy="60"/>
+                        <defs>
+                            <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#00f2fe" />
+                                <stop offset="100%" stop-color="#4facfe" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <div class="progress-circle-text">
+                        <span id="overall-progress-percent">0%</span>
+                        <span class="label">Year Done</span>
+                    </div>
+                </div>
+                <div class="header-stats-mini">
+                    <div class="mini-stat"><span id="header-days-done">0</span><p>Days Past</p></div>
+                    <div class="mini-stat"><span id="header-days-left">0</span><p>Days Left</p></div>
+                </div>
+            </div>
+        </header>
+
+        <section class="glass-panel motivation-section">
+            <div class="quote-icon"><i class="fa-solid fa-bolt"></i></div>
+            <div class="quote-content">
+                <p id="dynamic-quote">"Loading today's prime directive..."</p>
+                <span class="quote-tag">Daily Focus</span>
+            </div>
+        </section>
+
+        <section class="metrics-grid">
+            <div class="glass-panel metric-card neon-blue">
+                <div class="card-icon"><i class="fa-solid fa-book-bookmark"></i></div>
+                <div class="card-info">
+                    <span class="metric-val" id="stat-days-studied">0</span>
+                    <span class="metric-lbl">Days Tracked Studied</span>
+                </div>
+            </div>
+            <div class="glass-panel metric-card neon-purple">
+                <div class="card-icon"><i class="fa-solid fa-fire"></i></div>
+                <div class="card-info">
+                    <span class="metric-val" id="stat-current-streak">0</span>
+                    <span class="metric-lbl">Current Streak (Days)</span>
+                </div>
+            </div>
+            <div class="glass-panel metric-card neon-green">
+                <div class="card-icon"><i class="fa-solid fa-trophy"></i></div>
+                <div class="card-info">
+                    <span class="metric-val" id="stat-longest-streak">0</span>
+                    <span class="metric-lbl">Longest Streak</span>
+                </div>
+            </div>
+            <div class="glass-panel metric-card neon-pink">
+                <div class="card-icon"><i class="fa-solid fa-chart-line"></i></div>
+                <div class="card-info">
+                    <span class="metric-val" id="stat-consistency">0%</span>
+                    <span class="metric-lbl">Consistency Score</span>
+                </div>
+            </div>
+        </section>
+
+        <main class="main-layout">
+            <div class="left-column">
+                
+                <section class="glass-panel section-container">
+                    <div class="section-header">
+                        <h2><i class="fa-solid fa-cubes"></i> 363-Day Journey Tracker Matrix</h2>
+                        <span class="info-tip">Click a day box to mark it complete</span>
+                    </div>
+                    <div class="matrix-legend">
+                        <span><span class="legend-box locked"></span> Locked Future</span>
+                        <span><span class="legend-box active-glow"></span> Today</span>
+                        <span><span class="legend-box blank"></span> Available Unchecked</span>
+                        <span><span class="legend-box checked"></span> Completed Work</span>
+                    </div>
+                    <div id="daily-matrix" class="matrix-grid-container">
+                        </div>
+                </section>
+
+                <section class="section-container">
+                    <h2 class="section-title"><i class="fa-regular fa-calendar-check"></i> Academic Schedule & Countdowns</h2>
+                    
+                    <h3 class="semester-divider">Semester I Milestones</h3>
+                    <div class="milestones-grid" id="sem1-cards-container">
+                        </div>
+
+                    <h3 class="semester-divider" style="margin-top: 2rem;">Semester II Milestones</h3>
+                    <div class="milestones-grid" id="sem2-cards-container">
+                        </div>
+                </section>
+
+            </div>
+
+            <div class="right-column">
+                <section class="glass-panel section-container timeline-panel">
+                    <h2><i class="fa-solid fa-timeline"></i> Roadmap</h2>
+                    <div class="vertical-timeline" id="vertical-timeline-container">
+                        </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>
